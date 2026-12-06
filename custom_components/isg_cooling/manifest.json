@@ -1,6 +1,7 @@
 {
   "domain": "isg_cooling",
   "name": "LWZ Kühlbetrieb",
+  "categories": ["climate.heat_pumps_air_conditioning"],
   "codeowners": ["@j4velin"],
   "config_flow": true,
   "documentation": "https://github.com/j4velin/isg_cooling",
@@ -8,5 +9,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/j4velin/isg_cooling/issues",
   "requirements": ["beautifulsoup4"],
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
