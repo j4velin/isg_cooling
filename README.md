@@ -28,7 +28,7 @@ In statistics and the Energy dashboard, a day's consumption is booked on that da
 
 The integration communicates directly with the heat pump's local web interface and does not require any cloud service.
 
-> **Note:** This integration has so far only been tested with **Servicewelt version 12.2.3**, set to **German** or **English**. Other Servicewelt versions may work but are untested. With another language, the cooling switch works if the **Login success marker** is set to that language's login text during setup (see [Configuration](#configuration)). The power consumption sensors additionally need the language's texts in the integration; see [Development](#development) for how to add a language, or open an issue with a saved copy of the ISG page **INFO → ENERGIEBILANZ** (`?s=1,2`).
+> **Note:** This integration has so far only been tested with **Servicewelt version 12.2.3**, set to **German** or **English**. Other Servicewelt versions may work but are untested. With another language, the cooling switch works if the **Login success marker** is set to that language's login text during setup (see [Configuration](#configuration)). The power consumption sensors additionally need the language's texts in the integration; see [Development](https://github.com/j4velin/isg_cooling#development) for how to add a language, or open an issue with a saved copy of the ISG page **INFO → ENERGIEBILANZ** (`?s=1,2`).
 
 ## Requirements
 
@@ -37,6 +37,7 @@ The integration communicates directly with the heat pump's local web interface a
 - Optionally, a username and password for the ISG web interface (only if your ISG requires a login)
 - Home Assistant with support for custom integrations
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Option A — HACS (recommended)
@@ -65,8 +66,9 @@ Once installed via HACS, you will be notified of new releases and can update wit
 
 1. Copy the `custom_components/isg_cooling` folder from this repository into your Home Assistant `config/custom_components/` directory, so that the final path is `config/custom_components/isg_cooling/`.
 2. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
-### Configuration
+## Configuration
 
 1. In Home Assistant, go to **Settings** → **Devices & services** → **Add integration**.
 2. Search for **LWZ Kühlbetrieb**.
@@ -110,6 +112,7 @@ If setup fails:
 - Confirm that the ISG web interface is available on the local network.
 - Check Home Assistant logs for connection or authentication errors.
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 
 This repository is a Python Home Assistant integration.
@@ -124,7 +127,8 @@ The tests cover the parts that don't need Home Assistant: reading the ISG pages 
 pip install -r requirements_test.txt
 pytest tests
 ```
+<!-- ha-marketplace:exclude-end -->
 
 ## License
 
-No license file is currently included in this repository.
+This project is licensed under the [MIT License](LICENSE).
