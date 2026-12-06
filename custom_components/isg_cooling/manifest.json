@@ -8,5 +8,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/j4velin/isg_cooling/issues",
   "requirements": ["beautifulsoup4"],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
