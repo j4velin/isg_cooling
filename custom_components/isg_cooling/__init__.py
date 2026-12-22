@@ -196,7 +196,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # raises ConfigEntryNotReady if the ISG can't be reached, so Home
     # Assistant retries the whole setup later
     await cooling.async_config_entry_first_refresh()
-    await consumption.async_config_entry_first_refresh()
+    # the cooling switch works without the consumption, which e.g. can't be read
+    # if the ISG is set to an unknown language: don't fail the setup
+    await consumption.async_refresh()
     await _async_use_mac_as_unique_id(hass, entry, client)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = IsgRuntimeData(

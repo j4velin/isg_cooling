@@ -90,6 +90,9 @@ class IsgCoolingConsumption24hSensor(CoordinatorEntity, IsgCoolingConsumptionSen
 
     @property
     def native_value(self) -> float | None:
+        # None until the consumption was read for the first time
+        if self.coordinator.data is None:
+            return None
         return self.coordinator.data.last_24h
 
 
