@@ -104,13 +104,15 @@ def _async_device_info(hass: HomeAssistant, entry: ConfigEntry) -> DeviceInfo:
     the entities can't join the device of that integration. "Connected via"
     links the two devices instead, in both device pages.
     """
-    info = DeviceInfo(
-        identifiers={(DOMAIN, entry.entry_id)},
-        name=entry.title,
-        manufacturer="Stiebel Eltron",
-        model="ISG",
-        configuration_url=f"http://{normalize_host(entry.data[CONF_HOST])}/",
-    )
+    # collected in a dict, as DeviceInfo is a dataclass in newer versions of
+    # Home Assistant and a TypedDict in older ones: both take keyword arguments
+    info: dict[str, Any] = {
+        "identifiers": {(DOMAIN, entry.entry_id)},
+        "name": entry.title,
+        "manufacturer": "Stiebel Eltron",
+        "model": "ISG",
+        "configuration_url": f"http://{normalize_host(entry.data[CONF_HOST])}/",
+    }
     if is_mac(entry.unique_id):
         info["connections"] = {(CONNECTION_NETWORK_MAC, entry.unique_id)}
     isg_device = _async_find_isg_device(hass, entry)
@@ -124,10 +126,10 @@ def _async_device_info(hass: HomeAssistant, entry: ConfigEntry) -> DeviceInfo:
         # start, which may be wrong now, e.g. after the ISG moved to another
         # host; clear it directly, which works on all supported versions
         dev_reg = dr.async_get(hass)
-        own = dev_reg.async_get_device(identifiers={(DOMAIN, entry.entry_id)})
-        if own is not None and own.via_device_id is not None:
-            dev_reg.async_update_device(own.id, via_device_id=None)
-    return info
+        for own in dr.async_entries_for_config_entry(dev_reg, entry.entry_id):
+            if own.via_device_id is not None:
+                dev_reg.async_update_device(own.id, via_device_id=None)
+    return DeviceInfo(**info)
 
 
 def async_create_isg_session(hass: HomeAssistant) -> aiohttp.ClientSession:
