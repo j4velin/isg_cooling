@@ -4,6 +4,11 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from . import async_create_isg_session, create_client, get_option
 from .const import (
@@ -37,7 +42,9 @@ DATA_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST, default="isg.lan"): str,
         vol.Optional(CONF_USERNAME, default=""): str,
-        vol.Optional(CONF_PASSWORD, default=""): str,
+        vol.Optional(CONF_PASSWORD, default=""): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
         # an empty marker would be found on every page, so a failed login
         # would go unnoticed
         vol.Required(CONF_LOGIN_MARKER, default=LOGIN_SUCCESS_MARKER): vol.All(
